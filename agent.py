@@ -7,7 +7,9 @@ load_dotenv(override=True)
 openai = OpenAI()
 
 def chat(message, history):
-    return f"You said: {message}"
+    messages = history + [{"role":"user","content":message}]
+    response = openai.chat.completions.create(model="gpt-5.4-mini",messages=messages)
+    return response.choices[0].message.content
 
 if __name__ == "__main__":
     gr.ChatInterface(chat).launch(inbrowser=True)
