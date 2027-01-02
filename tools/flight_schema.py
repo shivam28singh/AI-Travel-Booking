@@ -37,10 +37,10 @@ SEARCH_FLIGHTS_SCHEMA = {
                         "required": ["type", "count"],
                         "additionalProperties": False,
                     },
-                },  
-                "required": ["origin", "destination", "departure_date", "passengers"],
-                "additionalProperties": False              
+                }
+            },  
+            "required": ["origin", "destination", "departure_date", "passengers"],
+            "additionalProperties": False              
             }
         }
     }
-}
